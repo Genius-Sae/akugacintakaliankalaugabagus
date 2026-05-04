@@ -1,0 +1,2 @@
+# akugacintakaliankalaugabagus
+aku sayang kamu
