@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruang Kenangan 💕</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ===== CANVAS BINTANG ===== -->
+<canvas id="starCanvas"></canvas>
+
+<!-- ===== PARTIKEL HATI GLOBAL ===== -->
+<div id="heartParticles"></div>
+
+<!-- ===== NAVIGASI SIDEBAR ===== -->
+<nav id="sideNav">
+  <button class="nav-btn active" data-page="entrance" title="Beranda">🏠 Beranda</button>
+  <button class="nav-btn" data-page="gallery" title="Galeri">💖 Galeri</button>
+  <button class="nav-btn" data-page="album" title="Foto">📷 Foto</button>
+  <button class="nav-btn" data-page="playlist" title="Musik">🎵 Playlist</button>
+  <button class="nav-btn" data-page="story" title="Cerita">📖 Cerita</button>
+  <button class="nav-btn" data-page="ending" title="Akhir">✨ Akhir</button>
+</nav>
+
+<!-- ===== TOMBOL HAMBURGER ===== -->
+<button id="menuToggle">☰</button>
+
+<!-- ============================================================
+     HALAMAN 1: ENTRANCE
+     ============================================================ -->
+<section class="page active" id="page-entrance">
+
+  <!-- Dekorasi planet kecil -->
+  <div class="planet planet-1"></div>
+  <div class="planet planet-2"></div>
+  <div class="planet planet-3"></div>
+
+  <div class="entrance-content glass-card">
+    <!-- Lingkaran glow tengah -->
+    <div class="center-glow">
+      <div class="glow-ring"></div>
+      <div class="couple-icon">👫</div>
+    </div>
+
+    <h1 class="title-main">
+      <span class="heart-deco">💕</span> Ruang Kenangan <span class="heart-deco">💕</span>
+    </h1>
+    <p class="subtitle">Untuk Menyimpan Kenangan Indah Kita</p>
+
+    <!-- Tombol fitur kecil -->
+    <div class="feature-buttons">
+      <button class="feature-btn" data-page="album">📸 Foto Kenangan</button>
+      <button class="feature-btn" data-page="playlist">🎵 Playlist Spesial</button>
+      <button class="feature-btn" data-page="story">📖 Cerita Kita</button>
+    </div>
+
+    <!-- Tombol utama -->
+    <div class="main-buttons">
+      <button class="btn-primary" id="btnMusic">🎵 Putar Musik</button>
+      <button class="btn-secondary" id="btnExplore" data-page="gallery">🚀 Mulai Eksplorasi</button>
+    </div>
+
+    <!-- Dekorasi hati bawah -->
+    <div class="heart-row">
+      <span>💓</span><span>💗</span><span>💖</span><span>💗</span><span>💓</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     HALAMAN 2: GALERI LOVE (POLAROID + HEART SHAPE)
+     ============================================================ -->
+<section class="page" id="page-gallery">
+
+  <h2 class="page-title glow-text">Only For U, <span id="galleryName" class="editable-name">Sayang</span> 💕</h2>
+  <p class="hint-text">Gerakkan mouse untuk efek paralaks ✨</p>
+
+  <!-- Canvas bentuk LOVE dari partikel -->
+  <canvas id="loveCanvas"></canvas>
+
+  <!-- Foto polaroid di sekitar LOVE -->
+  <div id="polaroidContainer">
+    <!-- Dibuat dinamis oleh JS -->
+  </div>
+
+  <!-- Navigasi bawah -->
+  <div class="page-nav-row">
+    <button class="nav-pill" data-page="entrance">🏠</button>
+    <button class="nav-pill" data-page="album">📷 Foto</button>
+    <button class="nav-pill" data-page="playlist">🎵 Musik</button>
+    <button class="nav-pill" data-page="story">📖 Cerita</button>
+    <button class="nav-pill" data-page="ending">✨</button>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     HALAMAN 3: ALBUM FOTO
+     ============================================================ -->
+<section class="page" id="page-album">
+
+  <h2 class="page-title glow-text">📁 Album Foto Kenangan</h2>
+
+  <!-- Slider utama -->
+  <div class="album-container glass-card">
+    <div class="album-slide" id="albumSlide">
+      <!-- Konten slide diisi JS -->
+    </div>
+
+    <!-- Tombol navigasi -->
+    <button class="slide-btn prev-btn" id="prevSlide">‹</button>
+    <button class="slide-btn next-btn" id="nextSlide">›</button>
+
+    <!-- Indikator tanggal pojok -->
+    <div class="slide-date" id="slideDate"></div>
+    <div class="slide-number" id="slideNumber"></div>
+  </div>
+
+  <!-- Thumbnail preview -->
+  <div class="thumbnails" id="thumbnails">
+    <!-- Dibuat dinamis JS -->
+  </div>
+
+  <!-- Navigasi bawah -->
+  <div class="page-nav-row">
+    <button class="nav-pill" data-page="entrance">🏠</button>
+    <button class="nav-pill" data-page="gallery">💖</button>
+    <button class="nav-pill" data-page="playlist">🎵</button>
+    <button class="nav-pill" data-page="story">📖</button>
+    <button class="nav-pill" data-page="ending">✨</button>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     HALAMAN 4: PLAYLIST MUSIK
+     ============================================================ -->
+<section class="page" id="page-playlist">
+
+  <h2 class="page-title glow-text">🎵 Playlist Favorit Kita</h2>
+
+  <!-- Player utama -->
+  <div class="player-container glass-card">
+    <!-- Vinyl disk -->
+    <div class="vinyl" id="vinyl">
+      <div class="vinyl-inner">🎵</div>
+    </div>
+
+    <!-- Info lagu -->
+    <div class="song-info">
+      <div class="song-title" id="songTitle">Pilih Lagu</div>
+      <div class="song-artist" id="songArtist">Klik lagu untuk memutar</div>
+    </div>
+
+    <!-- Kontrol -->
+    <div class="player-controls">
+      <button class="ctrl-btn" id="btnShuffle" title="Acak">⇄</button>
+      <button class="ctrl-btn" id="btnPrev" title="Sebelumnya">⏮</button>
+      <button class="ctrl-btn play-btn" id="btnPlay" title="Play/Pause">▶</button>
+      <button class="ctrl-btn" id="btnNext" title="Berikutnya">⏭</button>
+      <button class="ctrl-btn" id="btnRepeat" title="Ulang">↺</button>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="progress-section">
+      <span class="time-label" id="currentTime">0:00</span>
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+        <div class="progress-thumb" id="progressThumb"></div>
+      </div>
+      <span class="time-label" id="totalTime">0:00</span>
+    </div>
+
+    <!-- Volume -->
+    <div class="volume-section">
+      <span>🔈</span>
+      <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.7" />
+      <span>🔊</span>
+    </div>
+
+    <!-- Audio element tersembunyi -->
+    <audio id="audioPlayer"></audio>
+  </div>
+
+  <!-- Daftar lagu -->
+  <div class="playlist-list glass-card" id="playlistList">
+    <!-- Dibuat dinamis JS -->
+  </div>
+
+  <!-- Tombol admin (tersembunyi, klik 5x pada judul untuk aktifkan) -->
+  <div id="adminPanel" class="admin-panel glass-card" style="display:none;">
+    <h3>⚙️ Panel Admin</h3>
+    <input type="text" id="adminSongTitle" placeholder="Judul Lagu" />
+    <input type="text" id="adminSongArtist" placeholder="Nama Artis" />
+    <input type="text" id="adminSongUrl" placeholder="URL Audio (mp3/wav)" />
+    <button class="btn-primary" id="btnAddSong">➕ Tambah Lagu</button>
+    <button class="btn-secondary" id="btnCloseAdmin">✖ Tutup</button>
+  </div>
+
+  <!-- Navigasi bawah -->
+  <div class="page-nav-row">
+    <button class="nav-pill" data-page="entrance">🏠</button>
+    <button class="nav-pill" data-page="gallery">💖</button>
+    <button class="nav-pill" data-page="album">📷</button>
+    <button class="nav-pill" data-page="story">📖</button>
+    <button class="nav-pill" data-page="ending">✨</button>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     HALAMAN 5: CERITA / STORY
+     ============================================================ -->
+<section class="page" id="page-story">
+
+  <h2 class="page-title glow-text">📖 Cerita Kita</h2>
+
+  <div class="story-container glass-card">
+    <!-- Teks yang akan diketik -->
+    <div class="typing-text" id="typingText"></div>
+    <span class="cursor-blink" id="typingCursor">|</span>
+
+    <!-- Tombol lanjut setelah selesai -->
+    <button class="btn-secondary" id="btnNextStory" style="display:none;" data-page="ending">
+      Lanjutkan ✨
+    </button>
+  </div>
+
+  <!-- Navigasi bawah -->
+  <div class="page-nav-row">
+    <button class="nav-pill" data-page="entrance">🏠</button>
+    <button class="nav-pill" data-page="gallery">💖</button>
+    <button class="nav-pill" data-page="album">📷</button>
+    <button class="nav-pill" data-page="playlist">🎵</button>
+    <button class="nav-pill" data-page="ending">✨</button>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     HALAMAN 6: ENDING / HALAMAN TERAKHIR
+     ============================================================ -->
+<section class="page" id="page-ending">
+
+  <div class="ending-content">
+    <!-- Gambar / foto utama -->
+    <div class="ending-photo" id="endingPhoto">
+      <div class="ending-photo-inner">💑</div>
+    </div>
+
+    <h1 class="ending-title">Terima Kasih Sudah Ada</h1>
+    <p class="ending-subtitle">Klik foto untuk kejutan ✨</p>
+
+    <div class="ending-message glass-card">
+      Setiap momen bersamamu adalah kenangan terindah yang akan selalu kusimpan di sini.
+      Terima kasih sudah menjadi bagian dari cerita hidupku. 💕
+    </div>
+  </div>
+
+  <!-- Container emoji meledak (klik) -->
+  <div id="emojiContainer"></div>
+
+  <!-- Navigasi bawah -->
+  <div class="page-nav-row">
+    <button class="nav-pill" data-page="entrance">🏠 Kembali ke Awal</button>
+  </div>
+</section>
+
+
+<!-- ===== MUSIK BACKGROUND ===== -->
+<audio id="bgMusic" loop>
+  <!-- Isi src dengan file musik background kamu -->
+</audio>
+
+<!-- ===== TOAST NOTIFIKASI ===== -->
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
